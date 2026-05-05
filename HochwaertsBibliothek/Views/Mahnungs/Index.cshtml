@@ -1,0 +1,47 @@
+﻿@model IEnumerable<HochwaertsBibliothek.Models.Mahnung>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Ausleihe)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Mahndatum)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Mahnstufe)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Ausleihe.AusleiheId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Mahndatum)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Mahnstufe)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.MahnungId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.MahnungId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.MahnungId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

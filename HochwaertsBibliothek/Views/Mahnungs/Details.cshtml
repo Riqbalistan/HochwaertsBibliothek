@@ -1,0 +1,36 @@
+﻿@model HochwaertsBibliothek.Models.Mahnung
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>Mahnung</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Ausleihe)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Ausleihe.AusleiheId)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Mahndatum)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Mahndatum)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Mahnstufe)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Mahnstufe)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.MahnungId">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>

@@ -1,0 +1,43 @@
+﻿@model IEnumerable<HochwaertsBibliothek.Models.Ausleihe>
+
+<h1 class="mb-4">Ausleih-Historie</h1>
+
+@foreach (var item in Model)
+{
+    var istUeberfaellig = !item.IstAbgeschlossen && item.Faelligkeitsdatum < DateTime.Today;
+
+    <div class="card card-hg mb-4 @(istUeberfaellig ? "border-danger" : "")">
+        <div class="card-body">
+
+            <h4 class="mb-1">
+                @(item.Verleihobjekt?.Buch?.Titel ?? "Kein Buch")
+                @if (istUeberfaellig)
+                {
+                    <span class="badge bg-danger ms-2">Überfällig</span>
+                }
+            </h4>
+
+            <p class="text-muted">Exemplar @item.Verleihobjekt?.VerleihobjektId</p>
+
+            <p>
+                <strong>Benutzer:</strong> @(item.User?.DisplayName ?? "Unbekannt") <br />
+                <strong>Ausgeliehen:</strong> @item.Ausleihdatum.ToShortDateString() <br />
+                <strong>Fällig:</strong> @item.Faelligkeitsdatum.ToShortDateString() <br />
+                <strong>Rückgabe:</strong> @(item.Rueckgabedatum?.ToShortDateString() ?? "—") <br />
+            </p>
+
+            <div class="mt-3">
+                <a asp-action="Details" asp-route-id="@item.AusleiheId" class="btn btn-info btn-sm">Details</a>
+
+                @if (!item.IstAbgeschlossen)
+                {
+                    <form asp-action="Rueckgabe" method="post" class="d-inline">
+                        <input type="hidden" name="id" value="@item.AusleiheId" />
+                        <button type="submit" class="btn btn-success btn-sm">Zurückgeben</button>
+                    </form>
+                }
+            </div>
+
+        </div>
+    </div>
+}

@@ -1,0 +1,59 @@
+﻿@model IEnumerable<HochwaertsBibliothek.Models.Ausleihe>
+
+@{
+    ViewData["Title"] = "Startseite";
+}
+
+<h1 class="mb-4">Willkommen in der Hochwärts Bibliothek</h1>
+
+@if (Model == null)
+{
+    <div class="card card-hg p-4">
+        <p>Bitte loggen Sie sich ein, um Ihre ausgeliehenen Bücher zu sehen.</p>
+    </div>
+    return;
+}
+
+<h2 class="mb-3">Meine ausgeliehenen Bücher</h2>
+
+@if (!Model.Any())
+{
+    <div class="card card-hg p-4">
+        <p>Sie haben aktuell keine ausgeliehenen Bücher.</p>
+    </div>
+    return;
+}
+
+<div class="card card-hg p-4">
+    <table class="table table-hg">
+        <thead>
+            <tr>
+                <th>Buch</th>
+                <th>Ausgeliehen am</th>
+                <th>Fällig am</th>
+                <th>Aktion</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                var tage = (DateTime.Now - item.Ausleihdatum).TotalDays;
+                var css = tage > 30 ? "table-danger" : "";
+
+                <tr class="@css">
+                    <td>@item.Verleihobjekt.Buch.Titel</td>
+                    <td>@item.Ausleihdatum.ToShortDateString()</td>
+                    <td>@item.Faelligkeitsdatum.ToShortDateString()</td>
+                    <td>
+                        <form asp-controller="Ausleihs" asp-action="Rueckgabe" method="post">
+                            <input type="hidden" name="ausleiheId" value="@item.AusleiheId" />
+                            <button type="submit" class="btn btn-sm btn-success">
+                                Zurückgeben
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,62 @@
+﻿@model HochwaertsBibliothek.Models.Verleihobjekt
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Verleihobjekt bearbeiten</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <input type="hidden" asp-for="VerleihobjektId" />
+
+            <!-- Buch auswählen -->
+            <div class="form-group">
+                <label asp-for="BuchId" class="control-label"></label>
+                <select asp-for="BuchId" class="form-control" asp-items="ViewBag.BuchId"></select>
+                <span asp-validation-for="BuchId" class="text-danger"></span>
+            </div>
+
+            <!-- Status (Enum BuchStatus) -->
+            <div class="form-group">
+                <label asp-for="Status" class="control-label"></label>
+                <select asp-for="Status" class="form-control"
+                        asp-items="Html.GetEnumSelectList<BuchStatus>()"></select>
+                <span asp-validation-for="Status" class="text-danger"></span>
+            </div>
+
+            <!-- Beschädigungsgrad (Enum Beschaedigungsgrad) -->
+            <div class="form-group">
+                <label asp-for="Beschaedigungsgrad" class="control-label"></label>
+                <select asp-for="Beschaedigungsgrad" class="form-control"
+                        asp-items="Html.GetEnumSelectList<Beschaedigungsgrad>()"></select>
+                <span asp-validation-for="Beschaedigungsgrad" class="text-danger"></span>
+            </div>
+
+            <!-- Verschollen seit -->
+            <div class="form-group">
+                <label asp-for="VerschollenSeit" class="control-label"></label>
+                <input asp-for="VerschollenSeit" type="date" class="form-control" />
+                <span asp-validation-for="VerschollenSeit" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mt-3">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Zurück zur Liste</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

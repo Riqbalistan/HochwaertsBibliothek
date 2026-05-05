@@ -1,0 +1,90 @@
+﻿<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Hochwärts Bibliothek</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+    <style>
+        /* Optional: Logo kleiner machen in der Navbar */
+        .navbar-brand img {
+            height: 30px; /* Stelle das Logo kleiner ein, z.B. 30px */
+            width: auto; /* Erhält das Seitenverhältnis des Logos */
+            margin-right: 10px; /* Abstand zwischen Logo und Text */
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-dark navbar-hogwarts">
+        <div class="container-fluid">
+
+            <!-- Brand -->
+            <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index">
+                <!-- Logo -->
+                <img src="~/images/logo.png" alt="Logo" />
+                Hochwärts Bibliothek
+            </a>
+
+            <!-- Burger Button -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#hogwartsMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+        </div>
+    </nav>
+
+    <!-- OFFCANVAS BURGER MENU -->
+    <div class="offcanvas offcanvas-end bg-hg-dark text-light" tabindex="-1" id="hogwartsMenu">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">Menü</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+        </div>
+
+        <div class="offcanvas-body">
+
+            <ul class="navbar-nav">
+                <li class="nav-item mb-2">
+                    <a class="nav-link text-hg-gold" asp-controller="Home" asp-action="Index">Startseite</a>
+                </li>
+
+                <li class="nav-item mb-2">
+                    <a class="nav-link text-hg-gold" asp-controller="Buchs" asp-action="Index">Bücher</a>
+                </li>
+
+                <li class="nav-item mb-2">
+                    <a class="nav-link text-hg-gold" asp-controller="Verleihobjekts" asp-action="Index">Verleihobjekte</a>
+                </li>
+
+                <li class="nav-item mb-2">
+                    <a class="nav-link text-hg-gold" asp-controller="Ausleihs" asp-action="Index">Ausleih-Historie</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-hg-gold" asp-controller="Verleihobjekts" asp-action="InPruefung">
+                        Bücher in Prüfung
+                    </a>
+                </li>
+
+            </ul>
+
+            <hr class="text-hg-gold" />
+
+            <partial name="_LoginPartial" />
+
+        </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="container mt-4">
+        @RenderBody()
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

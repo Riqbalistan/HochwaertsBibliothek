@@ -1,0 +1,68 @@
+﻿@model HochwaertsBibliothek.Models.Ausleihe
+
+<h1 class="mb-4">Ausleihe – Details</h1>
+
+<div class="card card-hg p-4">
+
+    <h3>@Model.Verleihobjekt?.Buch?.Titel</h3>
+    <p class="text-muted">Exemplar @Model.Verleihobjekt?.VerleihobjektId</p>
+
+    <hr />
+
+    <dl class="row">
+        <dt class="col-sm-3">Benutzer</dt>
+        <dd class="col-sm-9">@Model.User?.DisplayName</dd>
+
+        <dt class="col-sm-3">Ausleihdatum</dt>
+        <dd class="col-sm-9">@Model.Ausleihdatum.ToShortDateString()</dd>
+
+        <dt class="col-sm-3">Fälligkeitsdatum</dt>
+        <dd class="col-sm-9">@Model.Faelligkeitsdatum.ToShortDateString()</dd>
+
+        <dt class="col-sm-3">Rückgabe</dt>
+        <dd class="col-sm-9">@Model.Rueckgabedatum?.ToShortDateString() ?? "—"</dd>
+
+        <dt class="col-sm-3">Status</dt>
+        <dd class="col-sm-9">
+            @(Model.IstAbgeschlossen ? "Abgeschlossen" : "Aktiv")
+        </dd>
+    </dl>
+
+    <hr />
+
+    <!-- MAHNUNGEN -->
+    <h4>Mahnungen</h4>
+
+    @if (Model.Mahnungen == null || !Model.Mahnungen.Any())
+    {
+        <p>Keine Mahnungen vorhanden.</p>
+    }
+    else
+    {
+        <ul class="list-group mb-3">
+            @foreach (var m in Model.Mahnungen.OrderBy(m => m.Mahnstufe))
+            {
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <span>
+                        <strong>Mahnstufe @m.Mahnstufe</strong><br />
+                        @m.Mahndatum.ToShortDateString()
+                    </span>
+                    <span class="badge bg-danger rounded-pill">
+                        @m.Betrag €
+                    </span>
+                </li>
+            }
+        </ul>
+    }
+
+    <form asp-controller="Mahnungs" asp-action="ErstellenAutomatisch" method="post">
+        <input type="hidden" name="ausleiheId" value="@Model.AusleiheId" />
+        <button type="submit" class="btn btn-warning mb-3">
+            Mahnung erstellen
+        </button>
+    </form>
+
+    <div class="mt-4">
+        <a asp-action="Index" class="btn btn-primary">Zurück</a>
+    </div>
+</div>

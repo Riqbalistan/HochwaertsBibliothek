@@ -1,0 +1,147 @@
+/* ---------------------------------------------------------
+   HOGWARTS FARBEN
+--------------------------------------------------------- */
+:root {
+    --hg-red: #7F0909;
+    --hg-red-dark: #5C0606;
+    --hg-gold: #FFC500;
+    --hg-gold-light: #FFD84D;
+    --hg-beige: #F8F5E5;
+    --hg-dark: #2A1A1F;
+}
+
+/* ---------------------------------------------------------
+   GLOBALER HINTERGRUND & TEXT
+--------------------------------------------------------- */
+body {
+    background-color: var(--hg-beige);
+    color: var(--hg-dark);
+    font-family: 'Georgia', serif;
+}
+
+/* ---------------------------------------------------------
+   NAVBAR (Hogwarts)
+--------------------------------------------------------- */
+.navbar-hogwarts {
+    background-color: var(--hg-red) !important;
+    border-bottom: 4px solid var(--hg-gold);
+}
+
+    .navbar-hogwarts .navbar-brand,
+    .navbar-hogwarts .nav-link {
+        color: var(--hg-gold) !important;
+        font-weight: bold;
+    }
+
+/* ---------------------------------------------------------
+   OFFCANVAS BURGER MENU
+--------------------------------------------------------- */
+.bg-hg-dark {
+    background-color: var(--hg-red) !important;
+}
+
+.text-hg-gold {
+    color: var(--hg-gold) !important;
+}
+
+/* ---------------------------------------------------------
+   CARDS (Hogwarts Pergament-Stil)
+--------------------------------------------------------- */
+.card-hg {
+    background-color: #FFF9E6;
+    border-left: 6px solid var(--hg-red);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    border-radius: 8px;
+}
+
+/* ---------------------------------------------------------
+   BUTTONS – AUTOMATISCHER HOGWARTS STYLE
+   (Überschreibt ALLE Bootstrap-Buttons)
+--------------------------------------------------------- */
+.btn {
+    font-family: 'Georgia', serif;
+    border-radius: 6px !important;
+    border-width: 2px !important;
+    transition: 0.2s ease-in-out;
+}
+
+/* Primärbutton */
+.btn-primary {
+    background-color: var(--hg-red) !important;
+    border-color: var(--hg-gold) !important;
+    color: var(--hg-gold) !important;
+}
+
+    .btn-primary:hover {
+        background-color: var(--hg-red-dark) !important;
+        color: var(--hg-gold-light) !important;
+    }
+
+/* Warnung (z. B. Bearbeiten) */
+.btn-warning {
+    background-color: var(--hg-gold) !important;
+    border-color: var(--hg-red) !important;
+    color: var(--hg-red) !important;
+}
+
+    .btn-warning:hover {
+        background-color: var(--hg-gold-light) !important;
+        color: var(--hg-red-dark) !important;
+    }
+
+/* Gefahr (z. B. Löschen) */
+.btn-danger {
+    background-color: var(--hg-red) !important;
+    border-color: var(--hg-gold) !important;
+    color: var(--hg-gold) !important;
+}
+
+    .btn-danger:hover {
+        background-color: var(--hg-red-dark) !important;
+        color: var(--hg-gold-light) !important;
+    }
+
+/* Info (z. B. Details) */
+.btn-info {
+    background-color: var(--hg-red-dark) !important;
+    border-color: var(--hg-gold) !important;
+    color: var(--hg-gold) !important;
+}
+
+    .btn-info:hover {
+        background-color: var(--hg-red) !important;
+        color: var(--hg-gold-light) !important;
+    }
+
+/* Erfolg (z. B. Zurückgeben) */
+.btn-success {
+    background-color: var(--hg-gold) !important;
+    border-color: var(--hg-red) !important;
+    color: var(--hg-red) !important;
+}
+
+    .btn-success:hover {
+        background-color: var(--hg-gold-light) !important;
+        color: var(--hg-red-dark) !important;
+    }
+
+/* Magischer Glow */
+.btn:hover {
+    box-shadow: 0 0 10px var(--hg-gold);
+}
+
+/* ---------------------------------------------------------
+   TABELLEN (Hogwarts)
+--------------------------------------------------------- */
+.table-hg thead {
+    background-color: var(--hg-red);
+    color: var(--hg-gold);
+}
+
+.table-hg tbody tr:nth-child(even) {
+    background-color: #FFF3D6;
+}
+
+.table-hg tbody tr:hover {
+    background-color: #FFE9A8;
+}
